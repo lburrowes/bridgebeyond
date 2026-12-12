@@ -1,0 +1,15 @@
+[Unit]
+Description=Signal group <-> MeshCore channel bridge
+After=network-online.target signal-cli.service
+Wants=network-online.target
+Requires=signal-cli.service
+
+[Service]
+User=bridge
+EnvironmentFile=/etc/signal-meshcore-bridge/bridge.env
+ExecStart=/opt/signal-meshcore-bridge/venv/bin/python /opt/signal-meshcore-bridge/bridge.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
